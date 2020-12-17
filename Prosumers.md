@@ -86,3 +86,45 @@ prosumers.  So this applies to the simulation more broadly, and not to
 individual prosumers.  (Also worth pointing out is that it's the household's
 demand. So if a manager (or the plant it controls) has a demand, it is not
 included here.)
+
+Charge/discharge ratio and over/under production policy
+-------------------------------------------------------
+
+The *charge ratio* determines how much overproduction to divert to charging the
+battery (`1 - chargeRatio` is then the amount that gets offered to the grid).
+The *discharge ratio* determines how much underproduction is taken from the
+battery (`1 - dischargeRatio` is then the amount that is demanded from the
+grid).
+
+A prosumer should be able to control these. Given that this system will not
+actually be used by a whole bunch of real prosumers that are controlled by
+human usars, if we want the simulation to be able to simulate prosumers, as
+opposed to having 1 or 2 active prosumers that are controlled by a tester that
+is logged in, and having all others be "dead", then there are two options. One
+would be to have separate mock prosumers that run outside of the simulation and
+connect like real users to make various automated requests. The other is to
+simulate non-controlled prosumers within the simulation.
+
+In an effort to implement the latter, Prosumers can have an
+`underproductionPolicy` and an `overproductionPolicy`, which can determine the
+ratios to use based on the current state. However, we do of course want the
+ratios to be settable manually as well. This is easily implemented by using a
+`setChargeRatio` method that sets the over production policy to return the
+supplied constant. But the automated ratios are computed at each update. So a
+GraphQL mutation that returns the current prosumer state after the mutation
+would necessarily get the old value. While this does not in any way affect the
+accuracy of the simulation, it may appear strange to the user, because it looks
+as though the setting has not taken effect.
+
+There are a couple of ways to solve this. One is to use a subscription. While
+setting up a subscription to monitor changes generally is a very reasonable
+thing to do, there are two downsides with using this strategy to solve the
+original problem. One is that it places a slightly higher burden on both the
+client and the server. There is more work involved in setting up a
+subscription. The other is that it doesn't really make much sense to subscribe
+to a field *that the user itself is in charge of setting*. The solution that is
+used instead is to update the policy function and then also immediately set the
+ratio variable. That way, the change appears to take effect immediately, which
+is true enough to be an appropriate solution.
+
+
