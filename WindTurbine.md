@@ -1,5 +1,5 @@
 The default model for prosumer power production is a wind turbine.
-Wind turbines generally prduce more power with increasing wind speed.
+Wind turbines generally produce more power with increasing wind speed.
 However, there are primarily two parameters corresponding to discontinuities:
 
 - a cut-in speed, below which the wind speed is not sufficient to make the

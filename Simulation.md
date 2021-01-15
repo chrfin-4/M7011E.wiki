@@ -110,7 +110,7 @@ The question then is how the supply is to be distributed to attempt to satisfy
 the demand.  A simple solution is to loop through prosumers and buy/sell until
 the demand has been satisfied.
 
-There is at least one undisirable complications with this solutions.
+There is at least one undisirable complication with this solution.
 Some would get all their needs met, while some would not get anything at all.
 Similarly, some would get to sell their surplus while others would not.
 
