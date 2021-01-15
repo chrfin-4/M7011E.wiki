@@ -32,8 +32,8 @@ can also fail while leaving the rest of the network operational.
 
 By incorporating power production from residences (such as those with solar
 panels and/or wind turbines on their roofs), the grid can be, at least partly,
-decentralized. To be effective, this requires a smarter grid that is able to
-coordinate supply and demand.
+decentralized. To be effective, this requires a [smarter grid][smart_grid] that
+is able to coordinate supply and demand.
 
 Green Lean Electrics
 --------------------
@@ -161,7 +161,8 @@ Web API
 -------
 
 The alternatives we considered were REST (REpresentational State Transfer) and
-GraphQL (Graph Query Language).
+GraphQL (Graph Query Language). A thorough treatment of REST can be found in
+[REST Web APIs][rest].
 
 The real reason for choosing GraphQL was twofold. It was an unfamiliar
 technology and therefore an exciting learning opportunity. In addition, GraphQL
@@ -604,6 +605,7 @@ Time logs and grade
     - consumption model
     - pricing model
     - manager
+    - GraphQL API
   - Added discussion section in the report
     - Scalability
     - Security
@@ -626,3 +628,7 @@ Given also that the project is not completely finished, a 3-4 sounds reasonable.
 
 
 ### Edvin
+
+
+[smart_grid]: https://www.smartgrid.gov/the_smart_grid/smart_grid.html "Smart Grid"
+[rest]: https://www.oreilly.com/library/view/restful-web-apis/9781449359713/ "RESTful Web APIs"
