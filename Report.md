@@ -1,23 +1,28 @@
+Authors: Christoffer Fink, Edvin Åkerström.
+
 Introduction
 ============
 
 Distributed power production has the potential to solve many problems related
-to sustainable power production. Technologies like solar and wind power are
-attractive power generation alternatives, but they both have the drawback that
-production is intermittent, depending on the current weather conditions.
+to climate change and sustainable energy. Technologies like solar and wind
+power are attractive alternatives for generating electricity, but they both
+have the drawback that production is intermittent, depending on the current
+weather conditions.
 
-In addition, power demand peaks during certain times of the day, especially in
-the evening, placing a large demand on the grid, which wind and solar have
-difficulties adapting to. This problem can be solved to some extent by using
-batteries that can be charged during times of high production and/or low
-demand, and then discharged during times of low production and/or high demand.
+In addition, power demand typically peaks during certain times of the day,
+especially in the evening, placing a large demand on the grid, which wind and
+solar have difficulties adapting to. This problem can be solved to some extent
+by using batteries that can be charged during times of high production and/or
+low demand, and then discharged during times of low production and/or high
+demand. Other energy storage mechanisms are also being developed, such as
+pumping water up into a reservoir.
 
 But even if batteries can solve the mismatch between supply and demand, a
 centralized model still has several disadvantages. There is a single point
 (or a small number of points) of failure, making the grid less reliable.
-It's inefficient to distribute electricity from a central location to remote
-consumers. The brnut of extreme peaks in demand also has to be borne by the
-central component.
+It's inefficient to distribute electricity from a central location over long
+distances to remote consumers. The brnut of extreme peaks in demand also has to
+be borne by the central component.
 
 An analogy can be made to modern cellular networks contrasted with traditional
 radio transmission. Having a single transmitter that is responsible for covering
@@ -90,16 +95,33 @@ So the developed system relies on simulation of:
 4. When logged in, prosumers should be able to set
   1. the ratio determining how much of the excess electricity should be sold vs stored when overproducing
   2. the ratio determining how much electricity to buy or discharge from the battery when underproducing
-5. When logged in, the manager
-  1. ...
-
-TODO: more requirements
+  3. upload a picture of the prosumer's house (which should be visible in the application)
+5. When logged in, the manager should be able to see
+  1. the power plant's current power production
+  2. the power plant's current state (in particular any transitions)
+  3. the current marked demand
+  4. the current electricity price
+  5. a list of consumers experiencing a blackout
+  6. information about prosumers
+6. When logged in, the manager should be able to
+  1. remove the account
+  2. turn the power plant on/off
+  3. set the charge ratio
+  4. set the current electricity price
+  5. ban an individual prosumer for 10-100 seconds
+  6. upload a picture of the manager (which must be shown in the manager's profile)
+7. The simulation should model
+  1. the current wind speed
+  2. the consumers' (and prosumers') electricity consumption
+  3. the current electricity demand
 
 
 Method
 ======
 
-TODO: some intro here
+This section describes some of the more important design decisions that were
+made during development.
+
 
 High-Level Architecture
 -----------------------
@@ -231,11 +253,11 @@ Front end
 
 The prosumer and manager front ends are based on React.
 
-One benefit of React
-is that it makes it simple to update the application state, and in particular
-to update the UI in response to state changes. React allows the dependencies
-between UI elements and application state to be specified explicitly, and then
-propagation of state updates and rerendering of the UI is handled automatically.
+One benefit of React is that it makes it simple to update the application
+state, and in particular to update the UI in response to state changes. React
+allows the dependencies between UI elements and application state to be
+specified explicitly, and then propagation of state updates and rerendering of
+the UI is handled automatically.
 
 Using React with JSX (JavaScript XML) makes it particularly simple to define
 the UI, since application components can be expressed and composed as if they
@@ -290,13 +312,14 @@ read by JavaScript.
 
 It's of course important that session IDs are difficult to guess, since being
 able to guess the ID is equivalent to being able to intercept an unencrypted
-ID. So the session ID needs to have sufficient entropy. A related problem is
-session fixation. For example, if a user transitions from unencrypted traffic
-to encrypted traffic upon logging in, and the same session ID is used, then the
-session ID has already leaked before the user logged in. This problem is not
-limited to unencrypted traffic, however. If an attacker can know the
-pre-authentication session ID - in which case it is being used merely to
-maintain state, without any authentication semantics yet attached - *for any
+ID. So the session ID needs to have sufficient entropy.
+
+A related problem is session fixation. For example, if a user transitions from
+unencrypted traffic to encrypted traffic upon logging in, and the same session
+ID is used, then the session ID has already leaked before the user logged in.
+This problem is not limited to unencrypted traffic, however. If an attacker can
+know the pre-authentication session ID - in which case it is being used merely
+to maintain state, without any authentication semantics yet attached - *for any
 reason*, and the same session ID is reused post authentication, then the
 attacker can hijack the session and impersonate the user without ever having to
 find out the password (nor any related information such as its hash).
@@ -330,13 +353,18 @@ Limiting the life time serves both as a (rather weak) *prevention* and
 detection mechanism, such as keeping track of users' IP address and/or device
 fingerprint.
 
-### Express-session
+### Express-session and Redis
 
 We chose to use the express-session package for NodeJS. It offers a simple
 implementation of session ID cookies that is easy to deploy. However,
 refreshing (to avoid session fixation) must be done manually, and
 security-related cookie attributes must also be set manually. Defense against
 CSRF relies on the `SameSite` attribute.
+
+Compared to a transparent token, such as JWT, this implies an extra round trip
+to the database for the purpose of mapping the opaque session ID to a user ID
+that can be used in further interactions with the database. To avoid that
+overhead, Redis is used as an in-memory database for storing such session data.
 
 
 Result
@@ -347,13 +375,203 @@ TODO: summarize the resulting system
 Requirements
 ------------
 
-bla bla
+TODO: any requirements not fulfilled?
 
-Additional functionality
+### Additional functionality
 
-- Simulation speed
-- Stopping/staring (Pausing) the simulation
-- Stepping a paused simulation forward by an arbitrary number of steps of an arbitrary size using an arbitrary simulation speed
+The simulation includes some extra functionality that is not part of the
+original list of requirements.
+
+- Simulation update interval is adjustable.
+- Simulation speed can be set arbitrarily to simulate time at different rates.
+- Stopping/starting (Pausing) the simulation.
+- A paused simulation can be stepped forward by an arbitrary number of steps of an arbitrary size.
+- Prosumer and manager behavior can be simulated dynamically.
+- Weather simulation based on real-world patterns.
+- Weather simulation takes GPS into account to introduce location-based variations.
+- Power consumption loosly based on real-world patterns.
+- Consumer/prosumer consumption is individualized (systematic per-consumer variations).
+- Prosumer production is individualized (depends on GPS coordinates).
+- The simulation is thoroughly tested (with close to 200 test cases).
+
 
 Discussion
 ==========
+
+Scalability
+-----------
+
+In terms of computation, the simulation is likely to be the biggest bottleneck,
+since it has to loop through all prosumers several times per update, which
+happens several times per second (depending on the update interval).
+Most requests from the front end also end up at the simulation, such as when
+logged in prosumers want to monitor their current production and consumption.
+
+Caching is not an effective strategy in this case because the very nature of
+the application means that the requested information is continually changing.
+
+On the other hand, the simulation performs relatively simple computations that
+only scale linearly with the number of consumers and prosumers. All API
+operations can be performed in constant time. In practice, hundreds of
+thousands of prosumers can be simulated on modest hardware.
+
+To make the simulation scale to millions of prosumers, one could imagine
+splitting the simulation up into smaller services that communicate in a way
+that more closely mirrors the flow of electricity being simulated. This would
+involve collecting net demand data about prosumers from simulations of smaller
+subsections of the grid. In other words, prosumers being simulated would then
+be partitioned into areas that are each simulated separately. Given the
+relatively huge delay of network communication compared to local function calls,
+communication would have to be hierarchical rather than flat.
+
+Database access is another bottleneck candidate. In particular,
+the use of an opaque session ID (as opposed to a transparent token like JWT)
+means that essentially every request involves an extra round trip to the
+database. This is mitigated by using an in-memory cache for the purpose of
+mapping a session ID to the user ID.
+
+A load balancer is used to spread incoming requests across multiple server
+instances. This would again suggest that the database could be a weak
+point. To some extent, additional caching could potentially be used, but very
+little information actually comes from the MongoDB database, being instead
+requested from the simulation.
+
+Taking these considerations into account, the simulation is likely to be the
+most important bottleneck if scaling up to a very large number of prosumers.
+
+
+Security
+--------
+
+The system requires users to authenticate and includes defenses against the
+most common types of vulnerabilities:
+
+- XSS
+- CSRF
+- SQL-injection
+- Session hijacking
+
+By hashing user passwords with a salt, the potential harm cause by a database
+leak is minimized.
+
+There also do not seem to exist any noteworthy Denial of Service vulnerabilities.
+Ultimately, a flooding attack can only be dealt with by having more bandwidth
+than the attacker, since it is essentially an attack relying on brute force
+rather than cleverly exploiting a vulnerability. Since our system employs a
+load balancer, there is some limited flooding mitigation in place.
+
+
+Improvements
+------------
+
+A major weakness of the simulation is that several simulated quantities have
+not been scaled appropriately. It's not clear which units are used in different
+places and what ranges of values are realistic in different situations. However,
+this can easily be rectified.
+
+The documentation of the different models suggest further (usually minor)
+improvements.
+
+
+Work Distribution
+-----------------
+
+In broad strokes, the work was distributed such that Christoffer implemented
+the simulation with a GraphQL API and wrote this report, while Edvin set
+up the infrastructure, including the database, and created the front end.
+
+There was some overlap when working on the report and when implementing the
+schema stiching.
+
+
+Time logs and grade
+-------------------
+
+### Christoffer
+
+#### Time log
+
+- 2020-11-08 (3 h)
+  - Watched presentation on API tech (REST vs GraphQL vs gRPC etc)
+  - Re-read assignment description, setup Trello, setup github
+  - Group meeting
+- 2020-12-01 (7.5 h)
+  - Started modeling prosumers
+- 2020-12-02 (9.5 h)
+  - Most of the simulation is done
+- 2020-12-03 (12.5 h)
+  - Started doing major refactoring/redesign
+- 2020-12-04 (15 h)
+  - Still working on the simulation. I keep re-understanding the problem.
+- 2020-12-05 (8.5 h)
+  - Started to change how prosumer state is updated.
+- 2020-12-06 (4.5 h)
+  - Changed how prosumer state is updated.
+  - Added banning.
+- 2020-12-07 (1.5 h)
+  - Group meeting
+- 2020-12-10 (7 h)
+  - Started reading about GraphQL
+  - Cleanup
+- 2020-12-11 (4 h)
+  - Group meeting
+  - Exposed simulation data by adding (temporary) endpoints
+  - Tried doing a bit of refactoring
+- 2020-12-12 (4 h)
+  - Finished adding endpoints and pushed code
+  - A handful of endpoints only have stubs
+- 2020-12-13 (6 h)
+  - Reading about GraphQL and React
+  - Setting up GraphQL
+  - Implemented a simple simulation and manager control panel using React
+- 2020-12-14 (13.5 h)
+  - Pushed GraphQL API
+  - Documentation for Simulation and Prosumer
+  - A tiny bug fix in the resolver
+  - Implemented distribution of electricity
+- 2020-12-15 (14 h)
+  - Bug fixes
+  - Group meeting
+  - Added WindTurbine as a production model for prosumers
+  - Documentation (Battery and WindTurbine)
+  - Expanded simulation API
+- 2020-12-16/17 (14-24 h)
+  - Added a (pure) Consumer
+  - Backend API for prosumer and manager web apps
+  - Presentation slides
+- 2021-01-13 (5 h)
+  - Started writing the report
+  - Mostly finished the introduction
+  - Started writing about REST vs GraphQL
+- 2021-01-14 (7 h)
+  - Wrote discussions of different decisions in the method section:
+    - REST vs GraphQL
+    - SQL vs MongoDB
+    - Rest
+    - Session handling and express-session
+- 2021-01-15 (15 h)
+  - Added price modeling to the simulation
+  - Added documentation
+    - consumption model
+    - pricing model
+    - manager
+  - Added discussion section in the report
+    - Scalability
+    - Security
+  - Added result section in the report
+
+#### Grade
+
+This is difficult to say. I have been working mostly on the simulation, which
+is a pretty large chunk. The simulation is also accompanied by fairly thorough
+documentation and tests. A lot of the "more advanced functionality" (in terms of
+extra features) is encompassed by the simulation portion of the project. On the
+other hand, it's not a central theme in the course, since most of it is not
+directly related to designing web applications. The only part of it that
+directly relates to the core course concepts is the GraphQL API. Then again, I
+have discussed several concept in this report.
+
+A 4 sounds reasonable.
+
+
+### Edvin
