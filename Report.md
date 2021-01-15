@@ -398,7 +398,7 @@ simulation forward in time.
 The simulation is documented in much more detail in
 
 - [[Simulation]]
-- [[Prosumer]]
+- [[Prosumers]]
 - [[Manager]]
 - [[ConsumptionModel]]
 - [[WeatherModel]]
