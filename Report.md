@@ -469,6 +469,17 @@ not been scaled appropriately. It's not clear which units are used in different
 places and what ranges of values are realistic in different situations. However,
 this can easily be rectified.
 
+The definition of what a Manager is and how it relates to a Prosumer is not
+very clear, and this is also reflected in the API. So much cleanup is possible
+here. The API could most certainly be improved by separating Manager and
+Prosumer, possibly using interfaces. The choice to use a single type to
+represent both was both a result of not being entirely clear on exactly in
+which ways they were similar and different, but also of a conscious decision to
+start simply and refine the schema iteratively.
+
+The way prosumers and the manager are accessed by ID in the simulation is
+particularly ugly.
+
 The documentation of the different models suggest further (usually minor)
 improvements.
 
