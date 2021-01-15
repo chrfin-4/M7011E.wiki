@@ -85,35 +85,35 @@ So the developed system relies on simulation of:
 1. Prosumers and managers should be able to create an account.
 2. Prosumers and managers should be able to login to their account.
 3. When logged in, prosumers should be able to see
-  1. the current weather conditions
-  2. the current electricity price
-  3. their current power production
-  4. their current power consumption
-  5. their net production
-  6. the current battery state
-  7. these values should be refreshed at a rate of at least 0.1 Hz.
+   1. the current weather conditions
+   2. the current electricity price
+   3. their current power production
+   4. their current power consumption
+   5. their net production
+   6. the current battery state
+   7. these values should be refreshed at a rate of at least 0.1 Hz.
 4. When logged in, prosumers should be able to set
-  1. the ratio determining how much of the excess electricity should be sold vs stored when overproducing
-  2. the ratio determining how much electricity to buy or discharge from the battery when underproducing
-  3. upload a picture of the prosumer's house (which should be visible in the application)
+   1. the ratio determining how much of the excess electricity should be sold vs stored when overproducing
+   2. the ratio determining how much electricity to buy or discharge from the battery when underproducing
+   3. upload a picture of the prosumer's house (which should be visible in the application)
 5. When logged in, the manager should be able to see
-  1. the power plant's current power production
-  2. the power plant's current state (in particular any transitions)
-  3. the current marked demand
-  4. the current electricity price
-  5. a list of consumers experiencing a blackout
-  6. information about prosumers
+   1. the power plant's current power production
+   2. the power plant's current state (in particular any transitions)
+   3. the current marked demand
+   4. the current electricity price
+   5. a list of consumers experiencing a blackout
+   6. information about prosumers
 6. When logged in, the manager should be able to
-  1. remove the account
-  2. turn the power plant on/off
-  3. set the charge ratio
-  4. set the current electricity price
-  5. ban an individual prosumer for 10-100 seconds
-  6. upload a picture of the manager (which must be shown in the manager's profile)
+   1. remove the account
+   2. turn the power plant on/off
+   3. set the charge ratio
+   4. set the current electricity price
+   5. ban an individual prosumer for 10-100 seconds
+   6. upload a picture of the manager (which must be shown in the manager's profile)
 7. The simulation should model
-  1. the current wind speed
-  2. the consumers' (and prosumers') electricity consumption
-  3. the current electricity demand
+   1. the current wind speed
+   2. the consumers' (and prosumers') electricity consumption
+   3. the current electricity demand
 
 
 Method
