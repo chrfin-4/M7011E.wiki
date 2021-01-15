@@ -629,6 +629,43 @@ Given also that the project is not completely finished, a 3-4 sounds reasonable.
 
 ### Edvin
 
+#### Time log
+
+- 2020-11-08 (2 h)
+  - Created 4 Virtual private servers and started looking into deployment methods
+  - Group Meeting
+- 2020-11-15 (8 h)
+  - Setup deployment operations chain
+    - Ansible
+    - HAproxy
+    - Nginx
+    - MongoDB
+    - Nodejs
+  - "Designed" the Exerge Logo
+- 2020-11-20 (6 h)
+  - Setup cloudflare dns
+  - Fixed HTTPS for HAproxy
+- 2020-12-09 (2 h)
+  - Researched GraphQL
+- 2020-12-14/15/16/17 (60-70 h)
+  - MongoDB
+  - React
+  - Designed database schemas
+  - Worked on setting up a frontend
+  - Got login, logout and registration working
+- 2021-01-12/13 (22 h)
+  - Migrated from express-graphql to apollo-server-express
+  - Migrated from jwt to express-session with a Redis backend
+  - Migrated from create-react-app (pure React) to Next.js
+- 2021-01-14 (16 h)
+  - Worked on frontend
+  - Worked on frontend - backend communication
+  - Nothing is working as I want
+- 2021-01-15 (16 h)
+  - Things have started working! wooo
+  - Getting features to work in the frontend
+
+
 
 [smart_grid]: https://www.smartgrid.gov/the_smart_grid/smart_grid.html "Smart Grid"
 [rest]: https://www.oreilly.com/library/view/restful-web-apis/9781449359713/ "RESTful Web APIs"
