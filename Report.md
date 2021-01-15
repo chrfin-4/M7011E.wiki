@@ -269,6 +269,16 @@ Finally, the rendering of React components automatically handles escaping as a
 defence against XSS attacks.
 
 
+Schema stitching
+----------------
+
+When a client accesses information that is being simulated, it is not directly
+interacting with the simulator service. Instead, they interact with the
+application backend, which in turn uses the simulator API to fetch information.
+This is implemented with *schema stitching*, which allows a schema to inherit
+another schema.
+
+
 Session handling
 ----------------
 
@@ -370,12 +380,41 @@ overhead, Redis is used as an in-memory database for storing such session data.
 Result
 ======
 
-TODO: summarize the resulting system
+The resulting system is sketched in the figure below.
+
+![Architecture](img/arch.png)
+
+It's not quite clear to what extent the client application is complete. However,
+it is at least possible to interact with the simulation using its GraphQL API.
+This includes not only the ability to get information about the grid, such
+as market demand and consumption, production, battery state of each prosumer,
+but also to make mutations such as setting a new electricity price, turning
+the power plant on/off, and banning prosumers. In addition, the simulation
+itself (as opposed to the elements it is simulating) can be controlled. This
+includes the ability to stop and start (i.e., pause) the simulation, to change
+the update interval and passage of time (independently), and stepping the
+simulation forward in time.
+
+The simulation is documented in much more detail in
+
+- [[Simulation]]
+- [[Prosumer]]
+- [[Manager]]
+- [[ConsumptionModel]]
+- [[WeatherModel]]
+- [[WindTurbine]]
+- [[PricingModel]]
+- [[Battery]]
+
+The API is documented in [[GraphQL-API]].
+
 
 Requirements
 ------------
 
-TODO: any requirements not fulfilled?
+Exactly which requirements may not be fulfulled is difficult to say at the time
+of writing.
+
 
 ### Additional functionality
 
@@ -491,8 +530,7 @@ In broad strokes, the work was distributed such that Christoffer implemented
 the simulation with a GraphQL API and wrote this report, while Edvin set
 up the infrastructure, including the database, and created the front end.
 
-There was some overlap when working on the report and when implementing the
-schema stiching.
+There was some overlap when implementing the schema stiching.
 
 
 Time logs and grade
@@ -560,7 +598,7 @@ Time logs and grade
     - SQL vs MongoDB
     - Rest
     - Session handling and express-session
-- 2021-01-15 (15 h)
+- 2021-01-15 (18 h)
   - Added price modeling to the simulation
   - Added documentation
     - consumption model
@@ -570,19 +608,21 @@ Time logs and grade
     - Scalability
     - Security
   - Added result section in the report
+  - "Finished" the report (if that's what it can be called)
 
 #### Grade
 
 This is difficult to say. I have been working mostly on the simulation, which
-is a pretty large chunk. The simulation is also accompanied by fairly thorough
-documentation and tests. A lot of the "more advanced functionality" (in terms of
-extra features) is encompassed by the simulation portion of the project. On the
-other hand, it's not a central theme in the course, since most of it is not
-directly related to designing web applications. The only part of it that
-directly relates to the core course concepts is the GraphQL API. Then again, I
-have discussed several concept in this report.
+is a pretty large chunk of the whole project. The simulation is also
+accompanied by fairly thorough documentation and tests. Most of the "more
+advanced functionality" (in terms of extra features) is encompassed by the
+simulation portion of the project. On the other hand, it's not a central theme
+in the course, since most of it is not directly related to designing web
+applications. The only part of it that directly relates to the core course
+concepts is the GraphQL API. Then again, I have discussed several of those
+concepts in this report.
 
-A 4 sounds reasonable.
+Given also that the project is not completely finished, a 3-4 sounds reasonable.
 
 
 ### Edvin
