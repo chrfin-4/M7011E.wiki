@@ -664,6 +664,21 @@ Given also that the project is not completely finished, a 3-4 sounds reasonable.
 - 2021-01-15 (16 h)
   - Things have started working! wooo
   - Getting features to work in the frontend
+- 2021-01-16 (16 h)
+  - Worked on frontend
+  - Worked on /statistics endpoint
+- 2021-01-17 (20 h)
+  - Worked on frontend
+  - Worked on /statistics endpoint
+  - Gave the site a major visual improvement
+  - Darkmode :)
+- 2021-01-18 (16 h)
+  - Updated the deployment procedure
+    - Service files
+    - Environment file
+    - Site.yml
+  - Haproxy doesn't work as it should at the moment
+    - Debugging haproxy
 
 
 
